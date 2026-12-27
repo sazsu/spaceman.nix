@@ -1,0 +1,47 @@
+{
+  lib,
+  stdenvNoCC,
+  fetchurl,
+  pkgs,
+}:
+let
+  devJson = lib.importJSON ./dev.json;
+  inherit (devJson) release;
+  inherit (release) version;
+  inherit (release.targets.macos-arm64) url sha256;
+
+  appName = "Spaceman.app";
+in
+stdenvNoCC.mkDerivation (finalAttrs: {
+  pname = "spaceman";
+  version = version;
+
+  src = fetchurl {
+    name = "Spaceman.zip";
+    url = "https://anoma.ly${url}";
+    inherit sha256;
+  };
+
+  dontFixup = true;
+
+  nativeBuildInputs = [ pkgs.unzip ];
+
+  installPhase = /* bash */ ''
+    runHook preInstall
+
+    mkdir -p "$out/Applications"
+    cp -R . "$out/Applications/${appName}"
+
+    mkdir -p "$out/bin"
+    ln -s "$out/Applications/${appName}/Contents/MacOS/spaceman" "$out/bin/spaceman"
+
+    runHook postInstall
+  '';
+
+  meta = {
+    description = "A macOS tiling window manager with stable logical windows";
+    license = lib.licenses.mit;
+    platforms = [ "aarch64-darwin" ];
+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+  };
+})
