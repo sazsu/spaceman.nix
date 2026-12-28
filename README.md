@@ -5,18 +5,16 @@ This is a nix flake providing stable and dev packages of [spaceman](https://gith
 
 ## Usage
 
-<details>
-<summary>tack</summary>
+### Add input 
+
+#### tack
 
 ```sh
 tack add spaceman github:sazsu/spaceman.nix
 ```
 
-</details>
+#### Vanilla flakes
 
-### Vanilla flakes
-
-Add input 
 ```nix
 inputs = {
   nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -27,7 +25,7 @@ inputs = {
 };
 ```
 
-Use home-manager module
+### Use home-manager module
 
 ```nix
 { inputs, ... }: {
@@ -42,6 +40,31 @@ Use home-manager module
   };
 }
 ```
+
+## Patches
+
+If you are on a machine running macos <26 and have an error similar to this:
+```sh
+Failed to start agent 'gui/<uid>/org.nix-community.home.spaceman' with I/O error (code 5)
+This typically happens when the agent wasn't unloaded before attempting to bootstrap the new agent.
+Restoring previous agent 'gui/<uid>/org.nix-community.home.spaceman'
+Failed to start agent 'gui/<uid>/org.nix-community.home.spaceman' with I/O error (code 5)
+This typically happens when the agent wasn't unloaded before attempting to bootstrap the new agent.
+Failed to activate one or more LaunchAgents
+```
+Try applying a patch to home-manager:
+
+### tack
+
+```sh
+tack patch add home-manager https://github.com/sazsu/spaceman.nix/raw/3724b00ffd6c604dd65a8738c17b36f66f883a39/patches/macos-pre-26-unload.patch
+```
+
+This assumes you have a `home-manager` input.
+
+For more info see:
+- https://github.com/nix-community/home-manager/issues/10177
+- https://github.com/nix-community/home-manager/pull/9586
 
 ### How this works
 

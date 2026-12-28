@@ -1,0 +1,31 @@
+diff --git a/modules/launchd/default.nix b/modules/launchd/default.nix
+--- a/modules/launchd/default.nix
++++ b/modules/launchd/default.nix
+@@ -444,10 +444,25 @@ in
+                   return 0
+                 fi
+               else
++                # https://github.com/nix-community/home-manager/pull/9586
+                 if bootout_output=$(run /bin/launchctl bootout "$domain/$agentName" 2>&1); then
+-                  # Otherwise on <26 give the system a moment to fully unload the agent
+-                  run sleep 1
++                  # `bootout` can return before launchd has finished unloading
++                  # the service, and its `--wait` flag is not supported on all
++                  # macOS versions. Poll until the service is gone so that a
++                  # following `bootstrap` does not race the unload.
++                  if [[ ! -v DRY_RUN ]]; then
++                    local i
++                    for ((i = 0; i < 60; i++)); do
++                      agentIsLoaded "$domain" "$agentName" || return 0
++                      sleep 0.5
++                    done
++
++                    if agentIsLoaded "$domain" "$agentName"; then
++                      warnEcho "Timed out waiting for agent '$domain/$agentName' to unload"
++                      return 1
++                    fi
++                  fi
+                   return 0
+                 fi
+               fi
+
