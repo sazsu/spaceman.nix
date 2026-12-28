@@ -17,8 +17,8 @@
         lib.recursiveUpdate
           (forSelectSystems [ "aarch64-darwin" ] (
             system: pkgs: rec {
-              spacemanStable = pkgs.callPackage ./package.nix { channelFile = ./channels/stable.json; };
-              spacemanDev = pkgs.callPackage ./package.nix { channelFile = ./channels/dev.json; };
+              spacemanStable = pkgs.callPackage ./packages/package.nix { channelFile = ./channels/stable.json; };
+              spacemanDev = pkgs.callPackage ./packages/package.nix { channelFile = ./channels/dev.json; };
               default = spacemanStable;
             }
           ))
@@ -47,7 +47,7 @@
                 }
               )
           );
-      darwinModules.default = import ./module.nix self;
+      darwinModules.default = import ./modules/darwin.nix self;
     };
 
 }
