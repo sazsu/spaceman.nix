@@ -3,9 +3,11 @@
   stdenvNoCC,
   fetchurl,
   pkgs,
+
+  revisionFile,
 }:
 let
-  devJson = lib.importJSON ./dev.json;
+  devJson = lib.importJSON revisionFile;
   inherit (devJson) release;
   inherit (release) version;
   inherit (release.targets.macos-arm64) url sha256;

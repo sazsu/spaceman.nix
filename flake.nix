@@ -17,8 +17,9 @@
         lib.recursiveUpdate
           (forSelectSystems [ "aarch64-darwin" ] (
             system: pkgs: rec {
-              spaceman = pkgs.callPackage ./package.nix { };
-              default = spaceman;
+              spacemanStable = pkgs.callPackage ./package.nix { revisionFile = ./stable.json; };
+              spacemanDev = pkgs.callPackage ./package.nix { revisionFile = ./dev.json; };
+              default = spacemanStable;
             }
           ))
           (
