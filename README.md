@@ -2,7 +2,6 @@
 
 This is a nix flake providing stable and dev packages of [spaceman](https://github.com/anomalyco/spaceman) as well as a home-manager module.
 
-
 ## Usage
 
 ### Add input 
@@ -36,6 +35,15 @@ inputs = {
       # or inputs.spaceman.packages.dev for dev channel
       enable = true;
       launchd.enable = true;
+      settings = {
+        settings = {
+          hud_position = "top";
+        };
+        labs = {
+          scratchpad = true;
+          activity = true;
+        };
+      };
     };
   };
 }
@@ -43,7 +51,7 @@ inputs = {
 
 ## Patches
 
-If you are on a machine running macos <26 and have an error similar to this:
+If you are on a machine running macOS version <26 and have an error similar to this:
 ```sh
 Failed to start agent 'gui/<uid>/org.nix-community.home.spaceman' with I/O error (code 5)
 This typically happens when the agent wasn't unloaded before attempting to bootstrap the new agent.

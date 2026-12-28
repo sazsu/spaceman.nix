@@ -26,6 +26,16 @@ in
     settings = lib.mkOption {
       type = types.submodule {
         freeformType = format.type;
+        example = {
+          settings = {
+            hud_position = "top";
+          };
+          labs = {
+            scratchpad = true;
+            activity = true;
+          };
+        };
+
         options.version = lib.mkOption {
           description = "Spaceman configuration schema version. Only version 1 is accepted.";
           default = 1;
