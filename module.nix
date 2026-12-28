@@ -9,6 +9,8 @@ let
   cfg = config.services.spaceman;
   format = pkgs.formats.toml { };
   inherit (lib) types;
+
+  spacemanConfig = format.generate "spaceman-config.toml" cfg.settings;
 in
 {
   options.services.spaceman = {
@@ -33,6 +35,7 @@ in
         KeepAlive = {
           SuccessfulExit = false;
         };
+        EnvironmentVariables.SPACEMAN_CONFIG = "${spacemanConfig}"; # as per https://github.com/anomalyco/spaceman/blob/22e1f4d59db973f13f4396918da25ca3458550eb/docs/configuration.md#configuration
       };
     };
   };
