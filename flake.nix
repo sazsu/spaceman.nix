@@ -47,7 +47,6 @@
                 }
               )
           );
-      darwinModules.default = import ./modules/darwin.nix self;
       homeManagerModules = {
         spaceman = import ./modules/home-manager.nix self;
         default = self.homeManagerModules.spaceman;
