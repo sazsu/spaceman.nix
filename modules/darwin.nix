@@ -17,7 +17,7 @@ in
     enable = lib.mkEnableOption "spaceman window manager";
     package = lib.mkOption {
       description = "Spaceman package to use";
-      default = self.packages.${pkgs.stdenv.hostPlatform.system}.spaceman;
+      default = self.packages.${pkgs.stdenv.hostPlatform.system}.spacemanStable;
     };
     settings = lib.mkOption {
       type = types.submodule {
