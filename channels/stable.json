@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "app": "spaceman",
+  "artifact": "desktop",
+  "channel": "stable",
+  "sequence": 20,
+  "published_at": "2026-12-08T06:26:28Z",
+  "release": {
+    "version": "0.3.11",
+    "rollout_percent": 100,
+    "targets": {
+      "macos-arm64": {
+        "url": "/release/spaceman/files/ebeb0b8784d8b7da476fcacafd09ba4a75cb0d5dbf8c56152ce844b3d0c0c52f/Spaceman.zip",
+        "size": 21573392,
+        "sha256": "ebeb0b8784d8b7da476fcacafd09ba4a75cb0d5dbf8c56152ce844b3d0c0c52f"
+      }
+    },
+    "distributions": [
+      {
+        "kind": "direct"
+      },
+      {
+        "kind": "brew",
+        "command": "brew upgrade --cask anomalyco/tap/spaceman",
+        "cask": "anomalyco/tap/spaceman",
+        "version": "0.3.11"
+      }
+    ],
+    "revoked_versions": []
+  }
+}
