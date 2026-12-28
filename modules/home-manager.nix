@@ -24,18 +24,18 @@ in
       default = self.packages.${pkgs.stdenv.hostPlatform.system}.stable;
     };
     settings = lib.mkOption {
+      example = {
+        settings = {
+          hud_position = "top";
+        };
+        labs = {
+          scratchpad = true;
+          activity = true;
+        };
+      };
+
       type = types.submodule {
         freeformType = format.type;
-        example = {
-          settings = {
-            hud_position = "top";
-          };
-          labs = {
-            scratchpad = true;
-            activity = true;
-          };
-        };
-
         options.version = lib.mkOption {
           description = "Spaceman configuration schema version. Only version 1 is accepted.";
           default = 1;
