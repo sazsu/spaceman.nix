@@ -17,8 +17,8 @@
         lib.recursiveUpdate
           (forSelectSystems [ "aarch64-darwin" ] (
             system: pkgs: rec {
-              spacemanStable = pkgs.callPackage ./package.nix { channelFile = ./stable.json; };
-              spacemanDev = pkgs.callPackage ./package.nix { channelFile = ./dev.json; };
+              spacemanStable = pkgs.callPackage ./package.nix { channelFile = ./channels/stable.json; };
+              spacemanDev = pkgs.callPackage ./package.nix { channelFile = ./channels/dev.json; };
               default = spacemanStable;
             }
           ))
@@ -37,11 +37,11 @@
                       http get $"https://anoma.ly/release/spaceman/desktop/($channel).json"
                     }
 
-                    def main [] {
+                    def main [directory] {
                       let dev = fetch dev;
                       let stable = fetch stable;
-                      $dev | save dev.json --force
-                      $stable | save stable.json --force
+                      $dev | save $'($directory)/dev.json' --force
+                      $stable | save $'($directory)/stable.json' --force
                     }
                   '';
                 }
