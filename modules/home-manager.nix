@@ -21,7 +21,7 @@ in
     };
     package = lib.mkOption {
       description = "Spaceman package to use";
-      default = self.packages.${pkgs.stdenv.hostPlatform.system}.spacemanStable;
+      default = self.packages.${pkgs.stdenv.hostPlatform.system}.stable;
     };
     settings = lib.mkOption {
       type = types.submodule {

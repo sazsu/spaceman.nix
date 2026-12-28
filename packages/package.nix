@@ -26,7 +26,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   dontFixup = true;
 
-  nativeBuildInputs = [ pkgs.unzip ];
+  nativeBuildInputs = [
+    pkgs.unzip
+    pkgs.makeBinaryWrapper
+  ];
 
   installPhase = /* bash */ ''
     runHook preInstall
@@ -35,7 +38,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     cp -R . "$out/Applications/${appName}"
 
     mkdir -p "$out/bin"
-    ln -s "$out/Applications/${appName}/Contents/MacOS/spaceman" "$out/bin/spaceman"
+    makeBinaryWrapper "$out/Applications/${appName}/Contents/MacOS/spaceman" "$out/bin/spaceman"
 
     runHook postInstall
   '';
@@ -45,5 +48,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     license = lib.licenses.mit;
     platforms = [ "aarch64-darwin" ];
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+    mainProgram = "spaceman";
   };
 })

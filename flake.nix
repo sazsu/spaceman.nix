@@ -16,10 +16,10 @@
       packages =
         lib.recursiveUpdate
           (forSelectSystems [ "aarch64-darwin" ] (
-            system: pkgs: rec {
-              spacemanStable = pkgs.callPackage ./packages/package.nix { channelFile = ./channels/stable.json; };
-              spacemanDev = pkgs.callPackage ./packages/package.nix { channelFile = ./channels/dev.json; };
-              default = spacemanStable;
+            _: pkgs: rec {
+              stable = pkgs.callPackage ./packages/package.nix { channelFile = ./channels/stable.json; };
+              dev = pkgs.callPackage ./packages/package.nix { channelFile = ./channels/dev.json; };
+              default = stable;
             }
           ))
           (
