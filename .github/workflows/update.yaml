@@ -1,0 +1,62 @@
+name: update
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: 
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    outputs:
+      updated: ${{ steps.diff.outputs.updated }}
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v7
+
+      - name: install nix
+        uses: cachix/install-nix-action@v32
+
+      - name: update
+        run: nix run .#update
+
+      - name: diff
+        id: diff
+        run: |
+          if ! git diff --quiet; then
+            echo "revisions updated"
+            echo "updated=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "no updates"
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: upload revs
+        if: steps.diff.outputs.updated == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: revs
+          path: |
+            dev.json
+            stable.json
+
+  commit:
+    runs-on: ubuntu-latest
+    needs: update
+    if: needs.update.outputs.updated == 'true'
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v7
+      - name: download revs
+        uses: actions/download-artifact@v7
+        with:
+          name: revs
+      - name: set up git
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: commit and push
+        run: |
+          git add dev.json stable.json
+          git commit -m "revs: update channel revisions"
+          git push

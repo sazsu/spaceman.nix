@@ -8,15 +8,43 @@
   outputs =
     { self, nixpkgs, ... }:
     let
-      system = "aarch64-darwin";
-      pkgs = import nixpkgs { inherit system; };
+      inherit (nixpkgs) lib;
+      forSelectSystems =
+        systems: f: lib.genAttrs systems (system: f system (import nixpkgs { inherit system; }));
     in
     {
-      packages.${system} = rec {
-        spaceman = pkgs.callPackage ./package.nix { };
-        default = spaceman;
-      };
-      darwinModules.default = import ./module.nix self;
+      packages =
+        forSelectSystems [ "aarch64-darwin" ] (
+          system: pkgs: rec {
+            spaceman = pkgs.callPackage ./package.nix { };
+            default = spaceman;
+          }
+        )
+        //
+          forSelectSystems
+            [
+              "aarch64-darwin"
+              "x86_64-linux"
+            ]
+            (
+              _: pkgs: {
+                update = pkgs.writeScriptBin "update" /* nu */ ''
+                  #!${lib.meta.getExe pkgs.nushell}
+
+                  def fetch [channel: string]: nothing -> any {
+                    http get $"https://anoma.ly/release/spaceman/desktop/($channel).json"
+                  }
+
+                  def main [] {
+                    let dev = fetch dev;
+                    let stable = fetch stable;
+                    $dev | save dev.json --force
+                    $stable | save stable.json --force
+                  }
+                '';
+              }
+            );
+      darwinModules.default = import ./module.nix { };
     };
 
 }
