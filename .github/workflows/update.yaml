@@ -24,18 +24,18 @@ jobs:
         id: diff
         run: |
           if ! git diff --quiet; then
-            echo "revisions updated"
+            echo "channels updated"
             echo "updated=true" >> "$GITHUB_OUTPUT"
           else
             echo "no updates"
             echo "updated=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: upload revs
+      - name: upload channels
         if: steps.diff.outputs.updated == 'true'
         uses: actions/upload-artifact@v7
         with:
-          name: revs
+          name: channels
           path: |
             dev.json
             stable.json
@@ -49,10 +49,10 @@ jobs:
     steps:
       - name: checkout repo
         uses: actions/checkout@v7
-      - name: download revs
+      - name: download channels
         uses: actions/download-artifact@v7
         with:
-          name: revs
+          name: channels
       - name: set up git
         run: |
           git config --global user.name "github-actions[bot]"
@@ -60,5 +60,5 @@ jobs:
       - name: commit and push
         run: |
           git add dev.json stable.json
-          git commit -m "revs: update channel revisions"
+          git commit -m "channels: update channels"
           git push

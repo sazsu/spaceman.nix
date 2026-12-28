@@ -4,11 +4,11 @@
   fetchurl,
   pkgs,
 
-  revisionFile,
+  channelFile,
 }:
 let
-  devJson = lib.importJSON revisionFile;
-  inherit (devJson) release;
+  channelJson = lib.importJSON channelFile;
+  inherit (channelJson) release;
   inherit (release) version;
   inherit (release.targets.macos-arm64) url sha256;
 
