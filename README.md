@@ -27,12 +27,14 @@ inputs = {
 ### Use home-manager module
 
 ```nix
-{ inputs, ... }: {
+{ inputs, pkgs, ... }: let
+  inherit (pkgs.stdenv.hostPlatform) system;
+in {
   home-manager.users.<you> = {
     imports = [ inputs.spaceman.homeManagerModules.default ];
     programs.spaceman = {
-      package = inputs.spaceman.packages.stable;
-      # or inputs.spaceman.packages.dev for dev channel
+      package = inputs.spaceman.packages.${system}.stable;
+      # or inputs.spaceman.packages.${system}.dev for dev channel
       enable = true;
       launchd.enable = true;
       settings = {
