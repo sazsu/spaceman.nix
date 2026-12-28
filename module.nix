@@ -13,7 +13,8 @@ in
 {
   options.services.spaceman = {
     enable = lib.mkEnableOption "spaceman window manager";
-    package = lib.mkPackageOption pkgs "spaceman" {
+    package = lib.mkOption {
+      description = "Spaceman package to use";
       default = self.packages.${pkgs.stdenv.hostPlatform.system}.spaceman;
     };
     settings = lib.mkOption {
@@ -30,7 +31,7 @@ in
       serviceConfig = {
         RunAtLoad = true;
         KeepAlive = {
-          SuccessfullExit = false;
+          SuccessfulExit = false;
         };
       };
     };
