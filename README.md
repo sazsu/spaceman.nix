@@ -88,7 +88,7 @@ nix run .#update
 ```
 locally and push changes to your fork.
 
-[`./packages/package.nix`](./packages/package.nix) fetches a zip containing `Spaceman.app` from anoma.ly using the `url` from [`./channels/<channel>.json`](./channels).
+[`./packages/package.nix`](./packages/package.nix) fetches a zip containing `Spaceman.app` from `https://anoma.ly` using the `url` from [`./channels/<channel>.json`](./channels).
 
 
 
