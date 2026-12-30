@@ -14,9 +14,9 @@ let
 
   appName = "Spaceman.app";
 in
-stdenvNoCC.mkDerivation (finalAttrs: {
+stdenvNoCC.mkDerivation (_finalAttrs: {
   pname = "spaceman";
-  version = version;
+  inherit version;
 
   src = fetchurl {
     name = "Spaceman.zip";
