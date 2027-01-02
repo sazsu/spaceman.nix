@@ -3,16 +3,16 @@
   "app": "spaceman",
   "artifact": "desktop",
   "channel": "dev",
-  "sequence": 352,
-  "published_at": "2027-01-01T19:00:54Z",
+  "sequence": 353,
+  "published_at": "2027-01-02T01:04:00Z",
   "release": {
-    "version": "0.0.0-dev-475",
+    "version": "0.0.0-dev-477",
     "rollout_percent": 100,
     "targets": {
       "macos-arm64": {
-        "url": "/release/spaceman/files/84897d112fe77da8599f1c9279b4553bac10a210997a2dd14912c86d4e9e0765/Spaceman.zip",
-        "size": 21046076,
-        "sha256": "84897d112fe77da8599f1c9279b4553bac10a210997a2dd14912c86d4e9e0765"
+        "url": "/release/spaceman/files/fb656112970078651d61bd61193f24aa35af4920cf8b5e62d8a0ff1d766c7266/Spaceman.zip",
+        "size": 21048886,
+        "sha256": "fb656112970078651d61bd61193f24aa35af4920cf8b5e62d8a0ff1d766c7266"
       }
     },
     "distributions": [
